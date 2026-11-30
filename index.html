@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YOUR NAME</title>
+  <meta name="description" content="YOUR NAME's projects.">
+  <style>
+    /* The same palette and layout as Fattorini's site, light and dark. */
+    :root {
+      --bg: #f4efe2;
+      --surface: #fffdf7;
+      --text: #24382c;
+      --muted: #5a6b60;
+      --accent: #2f4a3a;
+      --brass: #8a6626;
+      --rule: #ddd4bf;
+      --link-blue: #0072b2;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c2c23;
+        --surface: #243a2e;
+        --text: #ece6d6;
+        --muted: #a9b3a7;
+        --accent: #e3c27a;
+        --brass: #c9a04e;
+        --rule: #34503f;
+        --link-blue: #56b4e9;
+        color-scheme: dark;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: 0 1rem 2rem;
+      background: var(--bg);
+      color: var(--text);
+      font: 17px/1.6 system-ui, sans-serif;
+    }
+    a { color: var(--link-blue); text-underline-offset: 0.15em; }
+    a:hover { color: var(--brass); }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .brand { color: var(--text); font-size: 1.35rem; font-weight: bold; text-decoration: none; min-height: 44px; display: flex; align-items: center; }
+    .nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; list-style: none; margin: 0; padding: 0; }
+    .nav a { display: flex; align-items: center; min-height: 44px; color: var(--text); font-weight: 500; text-decoration: none; }
+    .nav a:hover { color: var(--brass); }
+    .nav a::after { content: "\2197"; margin-left: 0.2em; font-size: 0.8em; color: var(--muted); }
+
+    .hero { padding: 3rem 0 2rem; border-bottom: 1px solid var(--rule); margin-bottom: 1.5rem; }
+    .hero h1 { margin: 0; color: var(--brass); font-size: 3rem; line-height: 1.1; }
+    .hero p { margin: 1.5rem 0 0; color: var(--muted); font-size: 1.2rem; }
+
+    h2 { color: var(--accent); font-size: 1.35rem; margin: 2rem 0 0.75rem; }
+    .projects { list-style: none; margin: 0; padding: 0; }
+    .projects li { padding: 0.75rem 0; }
+    .projects .title { font-weight: bold; font-size: 1.1rem; }
+    .projects .what { display: block; color: var(--muted); }
+    .projects .links { display: block; font-size: 0.95rem; }
+
+    .site-footer { margin-top: 3rem; border-top: 1px solid var(--rule); padding-top: 0.4rem; color: var(--muted); font-size: 0.85rem; }
+
+    @media (max-width: 30rem) {
+      body { font-size: 16px; }
+      .hero h1 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">YOUR NAME</a>
+  <nav aria-label="Site">
+  <ul class="nav">
+    <li><a href="https://github.com/cigizeta">GitHub</a></li>
+  </ul>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <h1>YOUR NAME</h1>
+  <p>ONE OR TWO SENTENCES ABOUT YOURSELF, AS MUCH AS YOU WANT PUBLIC.</p>
+</section>
+
+<h2>Projects</h2>
+<ul class="projects">
+  <li>
+    <a class="title" href="https://cigizeta.github.io/fattorini/">Fattorini</a>
+    <span class="what">A UCI chess engine, written in Rust, whose neural networks are trained on a
+    limited compute budget.</span>
+    <span class="links"><a href="https://cigizeta.github.io/fattorini/">Homepage</a> ·
+    <a href="https://github.com/cigizeta/fattorini">Source</a></span>
+  </li>
+  <!-- Aio64, once its repository is public:
+  <li>
+    <a class="title" href="https://github.com/cigizeta/REPOSITORY">Aio64</a>
+    <span class="what">ONE LINE ABOUT IT.</span>
+  </li>
+  -->
+</ul>
+
+</main>
+
+<footer class="site-footer">
+  Last revised 2026-11-30.
+</footer>
+
+</body>
+</html>
