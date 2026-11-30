@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>YOUR NAME</title>
-  <meta name="description" content="YOUR NAME's projects.">
+  <title>Calogero Zarba</title>
+  <meta name="description" content="Calogero Zarba's personal projects.">
   <style>
     /* The same palette and layout as Fattorini's site, light and dark. */
     :root {
@@ -43,21 +43,6 @@
     a { color: var(--link-blue); text-underline-offset: 0.15em; }
     a:hover { color: var(--brass); }
 
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem 1.5rem;
-      padding: 0.75rem 0;
-      border-bottom: 1px solid var(--rule);
-    }
-    .brand { color: var(--text); font-size: 1.35rem; font-weight: bold; text-decoration: none; min-height: 44px; display: flex; align-items: center; }
-    .nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; list-style: none; margin: 0; padding: 0; }
-    .nav a { display: flex; align-items: center; min-height: 44px; color: var(--text); font-weight: 500; text-decoration: none; }
-    .nav a:hover { color: var(--brass); }
-    .nav a::after { content: "\2197"; margin-left: 0.2em; font-size: 0.8em; color: var(--muted); }
-
     .hero { padding: 3rem 0 2rem; border-bottom: 1px solid var(--rule); margin-bottom: 1.5rem; }
     .hero h1 { margin: 0; color: var(--brass); font-size: 3rem; line-height: 1.1; }
     .hero p { margin: 1.5rem 0 0; color: var(--muted); font-size: 1.2rem; }
@@ -67,8 +52,6 @@
     .projects li { padding: 0.75rem 0; }
     .projects .title { font-weight: bold; font-size: 1.1rem; }
     .projects .what { display: block; color: var(--muted); }
-    .projects .links { display: block; font-size: 0.95rem; }
-
     .site-footer { margin-top: 3rem; border-top: 1px solid var(--rule); padding-top: 0.4rem; color: var(--muted); font-size: 0.85rem; }
 
     @media (max-width: 30rem) {
@@ -79,37 +62,37 @@
 </head>
 <body>
 
-<header class="topbar">
-  <a class="brand" href="index.html">YOUR NAME</a>
-  <nav aria-label="Site">
-  <ul class="nav">
-    <li><a href="https://github.com/cigizeta">GitHub</a></li>
-  </ul>
-  </nav>
-</header>
-
 <main>
 
 <section class="hero">
-  <h1>YOUR NAME</h1>
-  <p>ONE OR TWO SENTENCES ABOUT YOURSELF, AS MUCH AS YOU WANT PUBLIC.</p>
+  <h1>Calogero Zarba</h1>
+  <p>I am a software engineer by trade and a chess player by passion. AI tools have finally let me
+  build what I had always wanted to, but could never manage alone in my spare time: chess programs
+  of my own.</p>
 </section>
 
-<h2>Projects</h2>
+<h2>Personal projects</h2>
 <ul class="projects">
   <li>
     <a class="title" href="https://cigizeta.github.io/fattorini/">Fattorini</a>
-    <span class="what">A UCI chess engine, written in Rust, whose neural networks are trained on a
-    limited compute budget.</span>
-    <span class="links"><a href="https://cigizeta.github.io/fattorini/">Homepage</a> ·
-    <a href="https://github.com/cigizeta/fattorini">Source</a></span>
+    <span class="what">UCI chess engine written in Rust.</span>
   </li>
-  <!-- Aio64, once its repository is public:
   <li>
-    <a class="title" href="https://github.com/cigizeta/REPOSITORY">Aio64</a>
-    <span class="what">ONE LINE ABOUT IT.</span>
+    <span class="title">Alfiere (coming soon)</span>
+    <span class="what">Radar for computer chess engines: it notifies you when the engines you follow are
+    playing on CCRL, Myracle or TCEC.</span>  </li>
+  <li>
+    <a class="title" href="https://github.com/cigizeta/mcp64">Mcp64</a>
+    <span class="what">MCP server for analyzing Chess.com and Lichess games with Claude and
+    Stockfish.</span>  </li>
+  <li>
+    <span class="title">Aio64 (coming soon)</span>
+    <span class="what">Chess analysis app that teaches you chess, with Stockfish built in and explanations
+    from a language model on your PC.</span>  </li>
+  <li>
+    <a class="title" href="https://github.com/cigizeta/chess-com-hide-material">Hide Material for Chess.com</a>
+    <span class="what">A light extension to hide material on Chess.com.</span>
   </li>
-  -->
 </ul>
 
 </main>
