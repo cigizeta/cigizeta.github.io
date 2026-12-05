@@ -38,5 +38,7 @@ Bash syntax. Commit messages are one line.
   system), the same 52rem column, top bar and footer as Fattorini's site, so moving between them
   feels like one site. A change of style there is mirrored here.
 - **Phone first:** readable at phone width, links at least 44px tall, no horizontal scrolling.
+- **Repository notes stay off the site:** `_config.yml` tells GitHub Pages' Jekyll to exclude
+  `README.md` and `CLAUDE.md`; a new note file at the root is added to its `exclude` list.
 - **Links name the file** (`index.html`), so a local `file://` preview works as Pages does.
 - **No em dashes or en dashes:** write a double hyphen (--) instead.

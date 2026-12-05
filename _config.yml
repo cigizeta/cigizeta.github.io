@@ -1,0 +1,4 @@
+# GitHub Pages runs Jekyll on this repository. Keep the repository's own notes off the site.
+exclude:
+  - README.md
+  - CLAUDE.md
