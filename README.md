@@ -5,8 +5,8 @@ The personal page of GitHub user cigizeta, served by GitHub Pages at
 
 ## Layout
 
-- `index.html`: the whole page, its stylesheet inline. Hand-written HTML, no generator, no build
-  step, no script.
+- `index.html`: the whole page, its stylesheet and the projects' icons inline. Hand-written HTML,
+  no generator, no build step, no script. Each icon is a copy of the one in its project's repository.
 
 Each project's own site lives in its own repository and is served under this address, for example
 Fattorini's at <https://cigizeta.github.io/fattorini/>, from the `docs/` folder of

@@ -49,10 +49,29 @@
 
     h2 { color: var(--accent); font-size: 1.35rem; margin: 2rem 0 0.75rem; }
     .projects { list-style: none; margin: 0; padding: 0; }
-    .projects li { padding: 0.75rem 0; }
+    .projects li { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 0.75rem 0; }
+    .projects svg { display: block; width: 3rem; height: 3rem; margin-top: 0.2rem; }
     .projects .title { font-weight: bold; font-size: 1.1rem; }
     .projects .what { display: block; color: var(--muted); }
     .site-footer { margin-top: 3rem; border-top: 1px solid var(--rule); padding-top: 0.4rem; color: var(--muted); font-size: 0.85rem; }
+
+    /* Fattorini's and Alfiere's icons have a light and a dark colouring; the others have one. */
+    .f-bg { fill: #f4efe2; }
+    .f-frame { fill: #2f4a3a; }
+    .f-line { stroke: #2f4a3a; }
+    .f-dial { fill: #fffdf7; stroke: #2f4a3a; }
+    .f-ink { stroke: #2f4a3a; }
+    .f-dot { fill: #2f4a3a; }
+    .f-base { fill: #b8893b; }
+    .a-piece { fill: #f8fafc; stroke: #0f172a; }
+    @media (prefers-color-scheme: dark) {
+      .f-bg { fill: #2f4a3a; }
+      .f-frame { fill: #c9a04e; }
+      .f-line { stroke: #c9a04e; }
+      .f-dial { fill: #f4efe2; stroke: #c9a04e; }
+      .f-base { fill: #8f6a2c; }
+      .a-piece { stroke: #94a3b8; }
+    }
 
     @media (max-width: 30rem) {
       body { font-size: 16px; }
@@ -70,36 +89,136 @@
 </section>
 
 <h2>Personal projects</h2>
+<!-- Each icon is a copy of the one in its project's repository, inline so the page stays one file:
+     when a project's icon changes, change it here too. -->
 <ul class="projects">
   <li>
-    <a class="title" href="https://github.com/cigizeta/fattorini">Fattorini</a>
-    <span class="what">UCI chess engine written in Rust.</span>
+    <!-- fattorini: docs/logo/logo-light-small.svg and logo-dark-small.svg.
+         Copyright (C) 2026-2027 Calogero Zarba. AGPLv3, with an additional term under its section 7(e):
+         not to be used for a modified version of Fattorini. See that README's License section. -->
+    <svg viewBox="9 -40 230 230" aria-hidden="true">
+      <defs>
+        <g id="f-clock">
+          <path class="f-line" d="M0 -42 L-38 -16 L-27 42 L27 42 L38 -16 Z" fill="none" stroke-width="7" stroke-linejoin="round"/>
+          <circle class="f-frame" cx="0" cy="-44" r="6"/>
+          <circle class="f-frame" cx="-40" cy="-16" r="6"/>
+          <circle class="f-frame" cx="40" cy="-16" r="6"/>
+          <circle class="f-dial" cx="0" cy="6" r="24" stroke-width="6"/>
+        </g>
+        <path id="f-ticks" class="f-ink" d="M0 -19 V-13 M19 0 H13 M0 19 V13 M-19 0 H-13" stroke-width="3" stroke-linecap="round"/>
+      </defs>
+      <rect class="f-bg" x="9" y="-40" width="230" height="230" rx="40"/>
+      <rect class="f-base" x="44" y="138" width="152" height="18" rx="9"/>
+      <path class="f-frame" d="M120 104 L104 140 L136 140 Z"/>
+      <g transform="rotate(7 120 102)">
+        <g transform="rotate(-8 120 102)">
+          <use href="#f-clock" x="75" y="56"/>
+          <use href="#f-ticks" x="75" y="62"/>
+          <rect class="f-frame" x="28" y="96" width="98" height="12" rx="6"/>
+          <path class="f-ink" d="M75 62 L75 50 M75 62 L66.6 58.8" stroke-width="4" stroke-linecap="round"/>
+          <circle class="f-dot" cx="75" cy="62" r="3"/>
+        </g>
+        <g transform="rotate(8 120 102)">
+          <use href="#f-clock" x="165" y="56"/>
+          <use href="#f-ticks" x="165" y="62"/>
+          <rect class="f-frame" x="114" y="96" width="98" height="12" rx="6"/>
+          <path class="f-ink" d="M165 62 L165 50 M165 62 L172.9 66.3" stroke-width="4" stroke-linecap="round"/>
+          <circle class="f-dot" cx="165" cy="62" r="3"/>
+        </g>
+      </g>
+    </svg>
+    <div>
+      <a class="title" href="https://github.com/cigizeta/fattorini">Fattorini</a>
+      <span class="what">UCI chess engine written in Rust.</span>
+    </div>
   </li>
   <li>
-    <a class="title" href="https://github.com/cigizeta/alfiere">Alfiere</a>
-    <span class="what">Radar for computer chess engines written in Kotlin, for Windows and Android: it notifies you
-    when the engines you follow start a game on CCRL, Myracle or TCEC.</span>
+    <!-- alfiere: logo/logo-light-small.svg and logo-dark-small.svg.
+         Copyright (C) 2026-2027 Calogero Zarba. AGPL-3.0-only, with an additional term under its section 7(e):
+         not to be used for a modified version of alfiere. See that README's License section. -->
+    <svg viewBox="16 16 224 224" aria-hidden="true">
+      <g class="a-piece" transform="translate(-76.75 -12.9) scale(9.1)" stroke-width="1.2" stroke-linejoin="round">
+        <circle cx="22.5" cy="7" r="3"/>
+        <path d="M 22.5 10 C 24.375 11 25.906 12.25 27.086 13.64 L 22.5 20 L 29.563 18.125 C 30.5 21.25 30 24.5 28 27 L 17 27 C 13 22 15 14 22.5 10 Z"/>
+      </g>
+    </svg>
+    <div>
+      <a class="title" href="https://github.com/cigizeta/alfiere">Alfiere</a>
+      <span class="what">Radar for computer chess engines written in Kotlin, for Windows and Android: it notifies you
+      when the engines you follow start a game on CCRL, Myracle or TCEC.</span>
+    </div>
   </li>
   <li>
-    <a class="title" href="https://github.com/cigizeta/mcp64">Mcp64</a>
-    <span class="what">MCP server for analyzing Chess.com and Lichess games with Claude and
-    Stockfish.</span>
+    <!-- mcp64: assets/mcp64-icon.svg.
+         Copyright (C) 2026 Calogero Zarba. AGPL-3.0-only, with an additional term under its section 7(e):
+         not to be used for a modified version of mcp64. See that README's License section. -->
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <clipPath id="m-tile"><rect width="16" height="16" rx="3"/></clipPath>
+      <rect width="16" height="16" rx="3" fill="#e9dfc9"/>
+      <g clip-path="url(#m-tile)">
+        <g fill="#ddd0b3">
+          <rect x="8" y="0" width="8" height="8"/>
+          <rect x="0" y="8" width="8" height="8"/>
+        </g>
+        <path d="M4.4 8 C1.8 8 2.6 12 -1 12" fill="none" stroke="#a0620a" stroke-width="1.3"/>
+      </g>
+      <g transform="translate(8.6,8) rotate(90)" fill="#1f2328">
+        <rect x="-3.1" y="-5.6" width="1.5" height="4" rx="0.4"/>
+        <rect x="1.6" y="-5.6" width="1.5" height="4" rx="0.4"/>
+        <path d="M-4.2 -2.4 H4.2 V-0.4 C4.2 2 2.4 3.4 0 3.4 C-2.4 3.4 -4.2 2 -4.2 -0.4 Z" stroke="#1f2328" stroke-width="0.35" stroke-linejoin="round"/>
+        <rect x="-1.1" y="3" width="2.2" height="1.6" rx="0.35"/>
+      </g>
+    </svg>
+    <div>
+      <a class="title" href="https://github.com/cigizeta/mcp64">Mcp64</a>
+      <span class="what">MCP server for analyzing Chess.com and Lichess games with Claude and
+      Stockfish.</span>
+    </div>
   </li>
   <li>
-    <span class="title">Aio64 (coming soon)</span>
-    <span class="what">Chess analysis app that teaches you chess, with Stockfish built in and explanations
-    from a language model on your PC.</span>
+    <!-- aio64: assets/aio64-icon.svg.
+         Copyright (C) 2026-2027 Calogero Zarba. AGPL-3.0-only, with an additional term under its section 7(e):
+         not to be used for a modified version of Aio64. See that README's License section. -->
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <clipPath id="o-tile"><rect width="16" height="16" rx="3"/></clipPath>
+      <rect width="16" height="16" rx="3" fill="#e9dfc9"/>
+      <g clip-path="url(#o-tile)" fill="#ddd0b3">
+        <rect x="8" y="0" width="8" height="8"/>
+        <rect x="0" y="8" width="8" height="8"/>
+      </g>
+      <g transform="translate(8,8) scale(0.0157,-0.0157) translate(-420.33333333333337,-248.6)">
+        <path fill="#1f2328" stroke="#1f2328" stroke-width="22" stroke-linejoin="round" d="M391 499Q426 499 441.5 479.0Q457 459 452 428Q450 425 447.0 424.5Q444 424 442 426Q430 446 409.5 455.5Q389 465 357 465Q275 465 221.0 405.0Q167 345 126 231Q144 258 175.5 275.0Q207 292 241 292Q260 292 275.0 284.5Q290 277 300.5 264.0Q311 251 316.5 235.0Q322 219 322 201Q322 165 304.0 129.5Q286 94 258.0 65.0Q230 36 195.5 18.0Q161 0 128 0Q91 0 70.5 27.5Q50 55 50 107Q50 144 63.5 188.0Q77 232 100.5 275.5Q124 319 156.5 359.5Q189 400 227.0 431.0Q265 462 307.0 480.5Q349 499 391 499ZM204 259Q185 259 167.0 248.5Q149 238 134.5 220.0Q120 202 111.5 177.5Q103 153 103 125Q103 73 119.0 52.0Q135 31 167 31Q184 31 201.5 40.5Q219 50 233.5 68.5Q248 87 257.0 114.5Q266 142 266 179Q266 214 251.0 236.5Q236 259 204 259Z"/>
+        <path fill="#a0620a" stroke="#a0620a" stroke-width="22" stroke-linejoin="round" transform="translate(327,0)" d="M463 491Q449 476 438.5 462.5Q428 449 418.5 435.0Q409 421 400.5 406.0Q392 391 382 373Q359 331 336.0 279.5Q313 228 292 170H305Q340 170 361.0 179.0Q382 188 391 205Q393 207 396.5 204.5Q400 202 399 197Q380 162 353.5 146.0Q327 130 277 129Q258 74 245 20Q243 15 235.5 10.5Q228 6 219.5 2.5Q211 -1 202.0 -3.5Q193 -6 188 -6Q178 -6 177 0Q188 32 199.0 65.0Q210 98 223 132Q190 135 163.0 140.0Q136 145 115.5 148.5Q95 152 80.5 153.0Q66 154 58 148Q54 145 50 141Q46 139 42.0 141.0Q38 143 40 148Q83 201 134.0 251.0Q185 301 238.5 346.5Q292 392 346.5 431.5Q401 471 452 503Q457 504 461.0 500.0Q465 496 463 491ZM239 172Q267 241 297.5 305.5Q328 370 359 422Q283 368 219.5 313.5Q156 259 98 193Q126 185 161.5 179.5Q197 174 239 172Z"/>
+      </g>
+    </svg>
+    <div>
+      <span class="title">Aio64 (coming soon)</span>
+      <span class="what">Chess analysis app that teaches you chess, with Stockfish built in and explanations
+      from a language model on your PC.</span>
+    </div>
   </li>
   <li>
-    <a class="title" href="https://github.com/cigizeta/chess-com-hide-material">Hide Material for Chess.com</a>
-    <span class="what">Light browser extension for Chess.com that hides the captured pieces and the material difference.</span>
+    <!-- chess-com-hide-material: icons/icon.svg, its transparent margin cropped.
+         The pawn is from the cburnett chess set by Colin M.L. Burnett, GPLv2 or later, used here under
+         GPLv3. Modified 2026-12-20: body lengthened, base narrowed, scaled, placed on a tile and struck
+         through. -->
+    <svg viewBox="8 8 112 112" aria-hidden="true">
+      <rect x="8" y="8" width="112" height="112" rx="26" fill="#ffffff"/>
+      <path transform="translate(7.75 -4.8) scale(2.5)" fill="#000000" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M22.5 9a4 4 0 0 0-3.22 6.38 6.48 6.48 0 0 0-.87 10.65c-2.4 1.06-4.91 8.5-4.91 20h18c0-11.5-2.51-18.94-4.91-20a6.46 6.46 0 0 0-.87-10.65A4.01 4.01 0 0 0 22.5 9z"/>
+      <line x1="28" y1="100" x2="100" y2="28" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/>
+      <line x1="28" y1="100" x2="100" y2="28" stroke="#1976d2" stroke-width="10" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <a class="title" href="https://github.com/cigizeta/chess-com-hide-material">Hide Material for Chess.com</a>
+      <span class="what">Light browser extension for Chess.com that hides the captured pieces and the material difference.</span>
+    </div>
   </li>
 </ul>
 
 </main>
 
 <footer class="site-footer">
-  Last revised 2026-12-09
+  Last revised 2026-12-20
 </footer>
 
 </body>
